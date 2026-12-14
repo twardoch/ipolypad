@@ -1,5 +1,6 @@
 # this_file: ipolypad_py/tests/test_simplify.py
 """Pure geometry unit tests — no I/O, deterministic."""
+
 from __future__ import annotations
 
 import math
@@ -46,7 +47,10 @@ def test_rdp_keeps_endpoints() -> None:
 def test_decimate_hits_target() -> None:
     # A 200-point noisy circle, decimate to 16
     pts = [
-        (50 + 40 * math.cos(2 * math.pi * i / 200), 50 + 40 * math.sin(2 * math.pi * i / 200))
+        (
+            50 + 40 * math.cos(2 * math.pi * i / 200),
+            50 + 40 * math.sin(2 * math.pi * i / 200),
+        )
         for i in range(200)
     ]
     out = decimate(pts, 16)

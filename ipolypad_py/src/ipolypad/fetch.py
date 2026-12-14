@@ -1,4 +1,5 @@
 """Fetch + content-type sniffing. SPEC §1, §2.1."""
+
 # this_file: ipolypad_py/src/ipolypad/fetch.py
 from __future__ import annotations
 
@@ -39,7 +40,11 @@ def fetch(src: str) -> bytes:
 def is_svg(src: str, data: bytes) -> bool:
     """Content-based first, extension fallback."""
     head = data[:512].lstrip()
-    if head.startswith(b"<?xml") or head.startswith(b"<svg") or head.startswith(b"<!--"):
+    if (
+        head.startswith(b"<?xml")
+        or head.startswith(b"<svg")
+        or head.startswith(b"<!--")
+    ):
         return True
     if src.lower().endswith(".svg"):
         return True

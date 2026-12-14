@@ -1,4 +1,5 @@
 <!-- this_file: CHANGELOG.md -->
+
 # Changelog
 
 All notable changes to ipolypad (both `ipolypad` Python and `ipolypad-js`).

@@ -9,7 +9,7 @@ Two layers:
    into both implementations' `to_json` / `to_css` and asserts byte equality.
    This catches divergence in rounding, key ordering, or whitespace.
 
-2. **End-to-end parity** (`test_parity_e2e.py`, opt-in via `RUN_E2E=1`) — runs
+1. **End-to-end parity** (`test_parity_e2e.py`, opt-in via `RUN_E2E=1`) — runs
    the full pipeline on shared SVG fixtures and asserts equality. This depends
    on both potrace bindings (Python `potracer` vs WASM `esm-potrace-wasm`)
    producing matching output, which they should but is not contractually

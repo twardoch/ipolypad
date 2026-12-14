@@ -1,4 +1,5 @@
 """ipolypad — image/SVG to padded polygon hull. See SPEC.md."""
+
 # this_file: ipolypad_py/src/ipolypad/__init__.py
 from __future__ import annotations
 

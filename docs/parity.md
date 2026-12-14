@@ -21,12 +21,12 @@ reader-friendly summary.
 Given the same normalized polygon and the same emit options, both
 implementations produce byte-identical output for:
 
-| Surface | Guarantee |
-|---------|-----------|
-| `json` output | Identical text: same key order, same array shape, points rounded to **6 decimals** |
-| `css` output  | Identical text: same selector formatting, percentages rounded to **2 decimals** |
-| Point normalization | Same coordinate system (fractions of the source image box) |
-| Rounding rules | 6 decimals for JSON points, 2 decimals for CSS percentages, half-up |
+| Surface             | Guarantee                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `json` output       | Identical text: same key order, same array shape, points rounded to **6 decimals** |
+| `css` output        | Identical text: same selector formatting, percentages rounded to **2 decimals**    |
+| Point normalization | Same coordinate system (fractions of the source image box)                         |
+| Rounding rules      | 6 decimals for JSON points, 2 decimals for CSS percentages, half-up                |
 
 This is enforced by fixtures in [`tests/parity/`](https://github.com/twardoch/ipolypad/tree/main/tests/parity):
 

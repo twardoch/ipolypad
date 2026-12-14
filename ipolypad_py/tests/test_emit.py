@@ -1,5 +1,6 @@
 # this_file: ipolypad_py/tests/test_emit.py
 """Emitter format tests — deterministic, no I/O."""
+
 from __future__ import annotations
 
 import json

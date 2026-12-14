@@ -35,17 +35,17 @@ Negative padding erodes the silhouette for tighter wraps.
 
 ## Pick your language
 
-- [Python]({{ '/usage/python/' | relative_url }}) — reference. Smart input
+- \[Python\]({{ '/usage/python/' | relative_url }}) — reference. Smart input
   handling (colour-distance background detection, auto-contrast, adaptive
   thresholding), CLI via `uvx ipolypad`, emits `json`/`css`/`svg`/`png`/`html`.
-- [JavaScript]({{ '/usage/javascript/' | relative_url }}) — browser-first.
+- \[JavaScript\]({{ '/usage/javascript/' | relative_url }}) — browser-first.
   Strict subset, small bundle, assumes alpha-bearing input, emits `json`/`css`.
 
-For the full algorithmic contract see [the specification]({{ '/spec/' | relative_url }}).
+For the full algorithmic contract see \[the specification\]({{ '/spec/' | relative_url }}).
 
 ## Try it
 
-The [interactive demo]({{ '/demo/' | relative_url }}) lets you drop in an SVG
+The \[interactive demo\]({{ '/demo/' | relative_url }}) lets you drop in an SVG
 or PNG, runs `ipolypad-js` in the browser, and reflows a passage of text
 around the resulting polygon via [`pretext-flow`](https://github.com/NourTheArab/pretext-flow).
 

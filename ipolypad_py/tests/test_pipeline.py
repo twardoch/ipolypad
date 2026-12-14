@@ -1,5 +1,6 @@
 # this_file: ipolypad_py/tests/test_pipeline.py
 """End-to-end pipeline tests. Hits real potrace + resvg."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -38,9 +39,7 @@ def test_detect_svg_root_transform_finds_horizontal_matrix_flip() -> None:
 
 
 def test_apply_svg_root_transform_mirrors_normalized_points() -> None:
-    pts = apply_svg_root_transform(
-        [(0.1, 0.0), (0.8, 0.2), (0.2, 0.9)], (True, False)
-    )
+    pts = apply_svg_root_transform([(0.1, 0.0), (0.8, 0.2), (0.2, 0.9)], (True, False))
     assert pts == [(0.8, 0.9), (0.19999999999999996, 0.2), (0.9, 0.0)]
 
 
@@ -120,7 +119,9 @@ def test_negative_pad_shrinks_polygon(sample_svg: Path) -> None:
     zero = trace(str(sample_svg), size=200, pad=0, max_points=24)
     negative = trace(str(sample_svg), size=200, pad=-8, max_points=24)
     zero_width = max(x for x, _ in zero["points"]) - min(x for x, _ in zero["points"])
-    negative_width = max(x for x, _ in negative["points"]) - min(x for x, _ in negative["points"])
+    negative_width = max(x for x, _ in negative["points"]) - min(
+        x for x, _ in negative["points"]
+    )
     assert negative_width < zero_width, "negative padding should erode the foreground"
     assert negative["raster"]["pad"] == -8
 

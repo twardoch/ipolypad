@@ -1,4 +1,5 @@
 """Top-level pipeline. SPEC §2."""
+
 # this_file: ipolypad_py/src/ipolypad/pipeline.py
 from __future__ import annotations
 
@@ -61,9 +62,7 @@ def trace(
     data = fetch(src)
     svg_flag = is_svg(src, data)
     svg_root_transform = (
-        detect_svg_root_transform(data.decode("utf-8"))
-        if svg_flag
-        else (False, False)
+        detect_svg_root_transform(data.decode("utf-8")) if svg_flag else (False, False)
     )
 
     if enhance is None:

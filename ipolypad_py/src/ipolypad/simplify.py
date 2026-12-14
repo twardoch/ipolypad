@@ -1,4 +1,5 @@
 """Polygon utilities: area, convex hull, RDP, vertex-count-targeted decimation. SPEC §2.6–§2.8."""
+
 # this_file: ipolypad_py/src/ipolypad/simplify.py
 from __future__ import annotations
 

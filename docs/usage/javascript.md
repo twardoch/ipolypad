@@ -46,16 +46,16 @@ const css = await ipolypad(svgElement, {
 
 ## Options
 
-| Option            | Default | Notes                                  |
-| ----------------- | ------- | -------------------------------------- |
-| `size`            | 200     | Raster canvas size (px, square).       |
-| `margin`          | 20      | Transparent gutter for dilation.       |
-| `pad`             | 6       | Positive dilates; negative erodes.     |
-| `maxPoints`       | 32      | Final vertex cap.                      |
-| `samplesPerCurve` | 4       | Bezier flatten samples.                |
-| `hull`            | true    | Apply convex envelope.                 |
-| `format`          | `'json'`| `'json'` or `'css'`.                   |
-| `selector`        | —       | Wrap CSS in a selector block.          |
+| Option            | Default  | Notes                              |
+| ----------------- | -------- | ---------------------------------- |
+| `size`            | 200      | Raster canvas size (px, square).   |
+| `margin`          | 20       | Transparent gutter for dilation.   |
+| `pad`             | 6        | Positive dilates; negative erodes. |
+| `maxPoints`       | 32       | Final vertex cap.                  |
+| `samplesPerCurve` | 4        | Bezier flatten samples.            |
+| `hull`            | true     | Apply convex envelope.             |
+| `format`          | `'json'` | `'json'` or `'css'`.               |
+| `selector`        | —        | Wrap CSS in a selector block.      |
 
 Padding is applied on an expanded working canvas, then normalized back to the
 original image box. Large pads can produce points outside `[0, 1]`, which turn
@@ -66,8 +66,8 @@ Negative padding erodes the silhouette for tighter wraps.
 
 The JS package does NOT do colour-distance background detection,
 auto-contrast, adaptive thresholding, batch processing, or SVG/PNG/HTML
-output. Those live in [Python]({{ '/usage/python/' | relative_url }}) on
-purpose. See [SPEC §5]({{ '/spec/' | relative_url }}#5-js-subset--whats-intentionally-out).
+output. Those live in \[Python\]({{ '/usage/python/' | relative_url }}) on
+purpose. See \[SPEC §5\]({{ '/spec/' | relative_url }}#5-js-subset--whats-intentionally-out).
 
 ## Inputs accepted
 
@@ -87,4 +87,4 @@ loads lazily on first call.
 
 The polygon's `points` array (or the polygon's CSS form) feeds directly into
 [`pretext-flow`](https://github.com/NourTheArab/pretext-flow). See the
-[demo]({{ '/demo/' | relative_url }}) for a runnable example with drag-drop.
+\[demo\]({{ '/demo/' | relative_url }}) for a runnable example with drag-drop.

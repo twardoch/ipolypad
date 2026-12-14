@@ -1,4 +1,5 @@
 """Output formatters. SPEC §3."""
+
 # this_file: ipolypad_py/src/ipolypad/emit.py
 from __future__ import annotations
 
@@ -72,7 +73,9 @@ def to_json(
         "n_points": len(points),
         "points": _round_points(points),
     }
-    return _decimalize(json.dumps(payload, indent=indent, sort_keys=True, ensure_ascii=False))
+    return _decimalize(
+        json.dumps(payload, indent=indent, sort_keys=True, ensure_ascii=False)
+    )
 
 
 def to_css(points: list[Point], *, selector: str | None = None) -> str:
@@ -81,12 +84,7 @@ def to_css(points: list[Point], *, selector: str | None = None) -> str:
     polygon = f"polygon({coords})"
     if not selector:
         return polygon + ";\n"
-    return (
-        f"{selector} {{\n"
-        f"  shape-outside: {polygon};\n"
-        f"  clip-path: {polygon};\n"
-        f"}}\n"
-    )
+    return f"{selector} {{\n  shape-outside: {polygon};\n  clip-path: {polygon};\n}}\n"
 
 
 def to_svg(points: list[Point], *, width: int, height: int) -> str:
@@ -140,7 +138,7 @@ def to_html(
 <body>
   <h1>ipolypad preview</h1>
   <div class="stage">
-    {'<img src="' + img_src + '" alt="source">' if img_src else ''}
+    {'<img src="' + img_src + '" alt="source">' if img_src else ""}
     <svg viewBox="0 0 {width} {height}"><polygon points="{coords_xy}" fill="rgba(255, 64, 64, 0.35)" stroke="rgba(255, 64, 64, 0.9)" stroke-width="1.5"/></svg>
   </div>
   <h2>CSS</h2>

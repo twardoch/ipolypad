@@ -1,4 +1,5 @@
 """Dilate, potrace, flatten curves. SPEC §2.4–§2.5."""
+
 # this_file: ipolypad_py/src/ipolypad/trace.py
 from __future__ import annotations
 

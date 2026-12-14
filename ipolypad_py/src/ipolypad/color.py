@@ -1,4 +1,5 @@
 """Color-aware mask + auto-contrast. SPEC §4.1, §4.2."""
+
 # this_file: ipolypad_py/src/ipolypad/color.py
 from __future__ import annotations
 

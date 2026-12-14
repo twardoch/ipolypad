@@ -30,21 +30,21 @@ ipolypad batch '<glob>' --out-dir <dir> [options]
 
 ### Options
 
-| Option              | Default | Notes                                          |
-| ------------------- | ------- | ---------------------------------------------- |
-| `--size`            | 200     | Raster canvas size (px, square).               |
-| `--margin`          | 20      | Transparent gutter for dilation room.          |
-| `--pad`             | 6       | Positive dilates; negative erodes, in pixels.  |
-| `--pad_pct` / `--pad-pct` | — | Alternative: pad as a % of `size`.             |
-| `--max-points`      | 32      | Final vertex cap.                              |
-| `--samples-per-curve` | 4     | Bezier flattening.                             |
-| `--hull / --no-hull` | true   | Convex envelope.                               |
-| `--enhance / --no-enhance` | auto | Auto-contrast (on for raster, off for SVG). |
-| `--bg-tolerance`    | 12      | ΔE threshold for colour-distance bg detection. |
-| `--smart-mask`      | true    | Use content-aware masking (Otsu/ΔE/Sauvola).   |
-| `--format`          | `json`  | One or more: `json,css,svg,png,html`.          |
-| `--selector`        | —       | Wrap CSS in a selector block.                  |
-| `--out`             | —       | Output path (or base path for multi-format).   |
+| Option                     | Default | Notes                                          |
+| -------------------------- | ------- | ---------------------------------------------- |
+| `--size`                   | 200     | Raster canvas size (px, square).               |
+| `--margin`                 | 20      | Transparent gutter for dilation room.          |
+| `--pad`                    | 6       | Positive dilates; negative erodes, in pixels.  |
+| `--pad_pct` / `--pad-pct`  | —       | Alternative: pad as a % of `size`.             |
+| `--max-points`             | 32      | Final vertex cap.                              |
+| `--samples-per-curve`      | 4       | Bezier flattening.                             |
+| `--hull / --no-hull`       | true    | Convex envelope.                               |
+| `--enhance / --no-enhance` | auto    | Auto-contrast (on for raster, off for SVG).    |
+| `--bg-tolerance`           | 12      | ΔE threshold for colour-distance bg detection. |
+| `--smart-mask`             | true    | Use content-aware masking (Otsu/ΔE/Sauvola).   |
+| `--format`                 | `json`  | One or more: `json,css,svg,png,html`.          |
+| `--selector`               | —       | Wrap CSS in a selector block.                  |
+| `--out`                    | —       | Output path (or base path for multi-format).   |
 
 `src` may be a local file path, an `http(s)://` URL, or a `data:` URL.
 
@@ -98,12 +98,12 @@ css = trace("dragon.svg", format="css", selector=".figure", out="dragon.css")
 - **JPEG / opaque images**: background colour estimated from the corner/edge
   ring, foreground = pixels whose perceptual distance (CIE ΔE on Lab) from
   background exceeds `--bg-tolerance` (default 12).
-- **Pathological cases** (mask <2% or >98%): escalates to a Sauvola adaptive
+- **Pathological cases** (mask \<2% or >98%): escalates to a Sauvola adaptive
   threshold on the L channel.
 
 Pass `--no-smart-mask` to force the fixed `alpha > 24` JS-parity path.
 
 ## Pipeline reference
 
-See [the spec]({{ '/spec/' | relative_url }}) §2 and §4 for the full
+See \[the spec\]({{ '/spec/' | relative_url }}) §2 and §4 for the full
 algorithmic description.

@@ -19,20 +19,20 @@ The two implementations **MUST** produce byte-identical `json` output for the
 overlapping feature set (see §10) given the same inputs. Differences outside
 that set are allowed only where this spec says so.
 
----
+______________________________________________________________________
 
 ## 1. Inputs
 
 ### 1.1 Accepted source types
 
-| Form              | Python | JS  | Notes                                          |
-| ----------------- | ------ | --- | ---------------------------------------------- |
-| Local file path   | ✅     | ❌  | JS runs in the browser; no filesystem.         |
-| `http(s)://` URL  | ✅     | ✅  | JS uses `fetch`; CORS applies.                 |
-| `data:` URL       | ✅     | ✅  | Decoded directly.                              |
-| In-memory bytes   | ✅     | ✅  | Python: `bytes`; JS: `Uint8Array`/`Blob`.      |
-| `HTMLImageElement`/`SVGElement` | ❌     | ✅  | JS convenience for DOM-resident sources. |
-| `Buffer`          | ❌     | ✅¹ | ¹ Node usage permitted but not the focus.      |
+| Form                            | Python | JS  | Notes                                     |
+| ------------------------------- | ------ | --- | ----------------------------------------- |
+| Local file path                 | ✅     | ❌  | JS runs in the browser; no filesystem.    |
+| `http(s)://` URL                | ✅     | ✅  | JS uses `fetch`; CORS applies.            |
+| `data:` URL                     | ✅     | ✅  | Decoded directly.                         |
+| In-memory bytes                 | ✅     | ✅  | Python: `bytes`; JS: `Uint8Array`/`Blob`. |
+| `HTMLImageElement`/`SVGElement` | ❌     | ✅  | JS convenience for DOM-resident sources.  |
+| `Buffer`                        | ❌     | ✅¹ | ¹ Node usage permitted but not the focus. |
 
 ### 1.2 Accepted content types
 
@@ -44,7 +44,7 @@ that set are allowed only where this spec says so.
 Detection is content-based first (sniff first few bytes / leading `<`),
 falling back to filename extension.
 
----
+______________________________________________________________________
 
 ## 2. Pipeline
 
@@ -112,9 +112,9 @@ Potrace returns multiple curves (outer boundary + inner holes + possibly the
 canvas frame itself). The selection rule is:
 
 1. Compute signed area of each curve.
-2. Discard any curve whose area is `≥ 95%` of the canvas area — that's the
+1. Discard any curve whose area is `≥ 95%` of the canvas area — that's the
    potrace bitmap-frame artifact.
-3. From what remains, pick the **single largest by area**.
+1. From what remains, pick the **single largest by area**.
 
 Error exit if nothing remains.
 
@@ -153,7 +153,7 @@ below 0 or above 1.
 Format the polygon as one of: `json` (both), `css` (both), `svg` / `png` / `html`
 (Python only).
 
----
+______________________________________________________________________
 
 ## 3. Output formats
 
@@ -204,7 +204,7 @@ Coordinates: 2 decimal places, percent-formatted.
 
 These formats are reference/diagnostic tools and stay Python-only by design.
 
----
+______________________________________________________________________
 
 ## 4. Python-only smarts
 
@@ -223,7 +223,7 @@ Replace the fixed `alpha > 24` rule with a content-aware policy:
   perceptually-uniform space (CIE Lab ΔE) exceeds a threshold". Tunable via
   `--bg-tolerance` (default ΔE ≈ 12).
 - **Dark-on-dark / light-on-light** edge cases: if both candidate masks
-  (alpha vs colour) produce <2% or >98% foreground coverage, escalate to a
+  (alpha vs colour) produce \<2% or >98% foreground coverage, escalate to a
   Sauvola/Niblack adaptive threshold on the L channel.
 
 ### 4.2 Smart darken + auto-contrast
@@ -254,7 +254,7 @@ sibling files based on `--out`.
 `uvx ipolypad batch <glob> --out-dir dist/` — process many files in parallel
 (`concurrent.futures.ProcessPoolExecutor`).
 
----
+______________________________________________________________________
 
 ## 5. JS subset — what's intentionally out
 
@@ -322,22 +322,22 @@ parity. JS options are camelCase. The boundary mapping is fixed:
 | `maxPoints`       | `max_points` |
 | `samplesPerCurve` | (internal)   |
 
----
+______________________________________________________________________
 
 ## 6. Defaults
 
-| Parameter           | Default | Range     | Notes                                  |
-| ------------------- | ------- | --------- | -------------------------------------- |
-| `size`              | 200     | 64–1024   | Raster canvas size (px, square).       |
-| `margin`            | 20      | 0–size/4  | Transparent gutter for dilation room.  |
-| `pad`               | 6 (px)  | ±size/4   | Positive dilates; negative erodes.     |
-| `pad_pct` (CLI)     | 3%      | ±25%      | Alternative entry; `pad_px = pad_pct/100·size`. |
-| `max_points`        | 32      | 4–256     | Final vertex cap.                      |
-| `samples_per_curve` | 4       | 1–16      | Bezier flattening.                     |
-| `hull`              | true    | bool      | Convex envelope.                       |
-| `format`            | `json`  | enum      | See §3.                                |
+| Parameter           | Default | Range    | Notes                                           |
+| ------------------- | ------- | -------- | ----------------------------------------------- |
+| `size`              | 200     | 64–1024  | Raster canvas size (px, square).                |
+| `margin`            | 20      | 0–size/4 | Transparent gutter for dilation room.           |
+| `pad`               | 6 (px)  | ±size/4  | Positive dilates; negative erodes.              |
+| `pad_pct` (CLI)     | 3%      | ±25%     | Alternative entry; `pad_px = pad_pct/100·size`. |
+| `max_points`        | 32      | 4–256    | Final vertex cap.                               |
+| `samples_per_curve` | 4       | 1–16     | Bezier flattening.                              |
+| `hull`              | true    | bool     | Convex envelope.                                |
+| `format`            | `json`  | enum     | See §3.                                         |
 
----
+______________________________________________________________________
 
 ## 7. CLI (Python only)
 
@@ -353,23 +353,23 @@ uvx ipolypad batch <glob> --out-dir <dir> [trace options...]
 
 Fire-driven. `__main__.py` exposes `trace` and `batch` subcommands.
 
----
+______________________________________________________________________
 
 ## 8. Errors
 
 Both implementations surface the same conditions:
 
-| Condition                                    | Error class / behaviour                        |
-| -------------------------------------------- | ---------------------------------------------- |
-| Source unfetchable / 4xx / 5xx               | `SourceError` (Python) / rejected Promise (JS) |
-| Unsupported content type                     | `FormatError`                                  |
-| Empty mask (no foreground above threshold)   | `EmptyMaskError` — suggest lowering threshold  |
-| Trace returns zero curves                    | `TraceEmptyError`                              |
-| All curves ≥ 95% canvas (only frame)         | `OnlyFrameError`                               |
+| Condition                                  | Error class / behaviour                        |
+| ------------------------------------------ | ---------------------------------------------- |
+| Source unfetchable / 4xx / 5xx             | `SourceError` (Python) / rejected Promise (JS) |
+| Unsupported content type                   | `FormatError`                                  |
+| Empty mask (no foreground above threshold) | `EmptyMaskError` — suggest lowering threshold  |
+| Trace returns zero curves                  | `TraceEmptyError`                              |
+| All curves ≥ 95% canvas (only frame)       | `OnlyFrameError`                               |
 
 CLI exit codes (Python): 0 OK, 2 input error, 3 pipeline error.
 
----
+______________________________________________________________________
 
 ## 9. Determinism & reproducibility
 
@@ -380,7 +380,7 @@ CLI exit codes (Python): 0 OK, 2 input error, 3 pipeline error.
   cross-implementation match (§10).
 - CSS percentages use 2 decimal places.
 
----
+______________________________________________________________________
 
 ## 10. Cross-language parity contract
 
@@ -408,21 +408,21 @@ Permitted divergences:
 - JS-only convenience inputs (`SVGElement`, `HTMLImageElement`): outside parity
   surface; they reduce to PNG/SVG bytes before entering the pipeline.
 
----
+______________________________________________________________________
 
 ## 11. Performance targets
 
-| Operation                        | Python (M1) | JS (M1, browser) |
-| -------------------------------- | ----------- | ---------------- |
-| 200×200 SVG → JSON, cold         | ≤ 200 ms    | ≤ 400 ms¹        |
-| 200×200 SVG → JSON, warm         | ≤ 80 ms     | ≤ 60 ms          |
-| Batch 100× 200×200 SVG (Python)  | ≤ 8 s       | n/a              |
+| Operation                       | Python (M1) | JS (M1, browser) |
+| ------------------------------- | ----------- | ---------------- |
+| 200×200 SVG → JSON, cold        | ≤ 200 ms    | ≤ 400 ms¹        |
+| 200×200 SVG → JSON, warm        | ≤ 80 ms     | ≤ 60 ms          |
+| Batch 100× 200×200 SVG (Python) | ≤ 8 s       | n/a              |
 
 ¹ JS cold time dominated by WASM init (potrace + resvg). Subsequent calls
 reuse the loaded WASM. Web consumers should call once per page load to warm
 the modules.
 
----
+______________________________________________________________________
 
 ## 12. Repository layout (target)
 
@@ -459,7 +459,7 @@ the modules.
     └── svg2polygon.py         # original prototype (reference)
 ```
 
----
+______________________________________________________________________
 
 ## 13. Versioning
 
@@ -470,7 +470,7 @@ the modules.
 - A single tag releases both packages. `uvx gitnextver` handles the tag; `publish.sh`
   refuses to publish unless HEAD is exactly tagged and the product tree is clean.
 
----
+______________________________________________________________________
 
 ## 14. Out of scope
 

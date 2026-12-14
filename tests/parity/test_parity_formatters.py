@@ -1,5 +1,6 @@
 # this_file: tests/parity/test_parity_formatters.py
 """Cross-language formatter byte-parity. SPEC §10."""
+
 from __future__ import annotations
 
 import json
@@ -59,7 +60,12 @@ def js_render(case: dict, fmt: str) -> str:
 
 def has_node() -> bool:
     try:
-        return subprocess.run(["node", "--version"], capture_output=True, check=False).returncode == 0
+        return (
+            subprocess.run(
+                ["node", "--version"], capture_output=True, check=False
+            ).returncode
+            == 0
+        )
     except FileNotFoundError:
         return False
 

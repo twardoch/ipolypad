@@ -1,4 +1,5 @@
 """Typed errors. SPEC §8."""
+
 # this_file: ipolypad_py/src/ipolypad/errors.py
 from __future__ import annotations
 

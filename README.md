@@ -111,26 +111,26 @@ CSS form:
 Eight stages. Both implementations agree on every numeric:
 
 1. **Fetch** — local path / `http(s)://` / `data:` URL / in-memory bytes.
-2. **Rasterize** — render SVG to `size×size` RGBA with a transparent
+1. **Rasterize** — render SVG to `size×size` RGBA with a transparent
    `margin`-px gutter; neutralize root sizing/transform attributes for the
    internal render box, then reapply detected root mirror transforms to the
    output hull (Qt exports can embed `transform: scale(-1,1)`).
-3. **Mask** — JS: fixed `alpha > 24`. Python: Otsu on alpha, with
+1. **Mask** — JS: fixed `alpha > 24`. Python: Otsu on alpha, with
    Lab-ΔE-from-background fallback for opaque inputs and Sauvola escalation
    for pathological cases.
-4. **Pad** — expand the working canvas by the pad amount, then perform circular
+1. **Pad** — expand the working canvas by the pad amount, then perform circular
    binary dilation (Euclidean structuring element, not Manhattan — round shapes
    deserve round padding). Negative pad values erode the source mask instead.
-5. **Trace** — potrace with `turdsize=2, turnpolicy=0, alphamax=1.0`,
+1. **Trace** — potrace with `turdsize=2, turnpolicy=0, alphamax=1.0`,
    then flatten beziers at 4 samples per curve.
-6. **Outer shell** — pick the largest curve whose area is < 95% of the
+1. **Outer shell** — pick the largest curve whose area is < 95% of the
    canvas (the ≥ 95% curves are potrace's bitmap-frame artifacts).
-7. **Hull** — Andrew's monotone-chain convex hull. On by default — most
+1. **Hull** — Andrew's monotone-chain convex hull. On by default — most
    CSS/text-wrap consumers compute per-band `[leftX, rightX]` intervals and
    so behave as their convex envelope anyway; feeding the hull eliminates
    the dead zones where a back-side vertex pushes a band's edge out
    needlessly.
-8. **Simplify** — Ramer–Douglas–Peucker with binary search on `ε` to hit a
+1. **Simplify** — Ramer–Douglas–Peucker with binary search on `ε` to hit a
    target vertex count. Drops the trailing closing duplicate first (without
    that, the degenerate two-endpoint line collapses every perpendicular
    distance to zero and RDP returns nothing).

@@ -1,4 +1,5 @@
 """Rasterize SVG/raster input to an alpha mask. SPEC §2.2."""
+
 # this_file: ipolypad_py/src/ipolypad/rasterize.py
 from __future__ import annotations
 
@@ -40,7 +41,9 @@ def detect_svg_root_transform(svg_str: str) -> SvgRootTransform:
     transform_parts: list[str] = []
     style = _read_root_attr(root, "style")
     if style:
-        style_match = re.search(r"(?:^|;)\s*transform\s*:\s*([^;]+)", style, flags=re.IGNORECASE)
+        style_match = re.search(
+            r"(?:^|;)\s*transform\s*:\s*([^;]+)", style, flags=re.IGNORECASE
+        )
         if style_match:
             transform_parts.append(style_match.group(1))
     transform = _read_root_attr(root, "transform")
@@ -63,10 +66,7 @@ def apply_svg_root_transform(
     flip_x, flip_y = transform
     if not flip_x and not flip_y:
         return points
-    out = [
-        (1.0 - x if flip_x else x, 1.0 - y if flip_y else y)
-        for x, y in points
-    ]
+    out = [(1.0 - x if flip_x else x, 1.0 - y if flip_y else y) for x, y in points]
     return list(reversed(out)) if flip_x != flip_y else out
 
 
@@ -85,9 +85,13 @@ def _detect_flip(transform: str) -> SvgRootTransform:
     flip_x = False
     flip_y = False
     number = r"[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?"
-    for match in re.finditer(rf"scaleX\(\s*({number})\s*\)", transform, flags=re.IGNORECASE):
+    for match in re.finditer(
+        rf"scaleX\(\s*({number})\s*\)", transform, flags=re.IGNORECASE
+    ):
         flip_x = flip_x != (float(match.group(1)) < 0)
-    for match in re.finditer(rf"scaleY\(\s*({number})\s*\)", transform, flags=re.IGNORECASE):
+    for match in re.finditer(
+        rf"scaleY\(\s*({number})\s*\)", transform, flags=re.IGNORECASE
+    ):
         flip_y = flip_y != (float(match.group(1)) < 0)
     for match in re.finditer(
         rf"scale\(\s*({number})(?:[\s,]+({number}))?\s*\)",

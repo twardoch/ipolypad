@@ -1,4 +1,5 @@
 """Fire CLI. SPEC §7."""
+
 # this_file: ipolypad_py/src/ipolypad/__main__.py
 from __future__ import annotations
 
@@ -23,7 +24,11 @@ def _formats(format: str) -> list[str]:
 
 def _write_one(fmt: str, content: str | bytes | dict, out_path: Path) -> None:
     if fmt == "json":
-        text = _json.dumps(content, indent=2, sort_keys=True, ensure_ascii=False) if isinstance(content, dict) else content
+        text = (
+            _json.dumps(content, indent=2, sort_keys=True, ensure_ascii=False)
+            if isinstance(content, dict)
+            else content
+        )
         out_path.write_text(text)  # type: ignore[arg-type]
     elif fmt == "png":
         out_path.write_bytes(content)  # type: ignore[arg-type]
@@ -90,7 +95,10 @@ def trace(
                 target = Path(out)
             _write_one(fmt, result, target)
     if multi:
-        return {k: (v if not isinstance(v, bytes) else f"<{len(v)} bytes>") for k, v in results.items()}
+        return {
+            k: (v if not isinstance(v, bytes) else f"<{len(v)} bytes>")
+            for k, v in results.items()
+        }
     only = results[fmts[0]]
     return only
 
